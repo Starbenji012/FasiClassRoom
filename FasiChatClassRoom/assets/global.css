@@ -1,0 +1,78 @@
+:root{
+  --bg:#0f172a;
+  --card:#0b1220;
+  --muted:#9aa4b2;
+  --accent:#0284c7;
+  --glass:rgba(255,255,255,0.03);
+  --radius:12px;
+  --max-width:1200px;
+  --shadow:0 6px 18px rgba(2,6,23,0.6);
+  --font-sans: 'Sora', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  /* Shared theme tokens (used across pages) */
+  --sky:#4fa3e0;
+  --sky-light:#7bbfe8;
+  --sky-pale:#e8f4fd;
+  --white:#ffffff;
+  --chat-bg:#f8fafc;
+  --gray-100:#f4f7fb;
+  --gray-200:#e2eaf4;
+  --gray-400:#94a3b8;
+  --gray-600:#64748b;
+  --navy:#0a1628;
+  --navy-mid:#0f2044;
+  --navy-light:#1a3060;
+  --navy-sidebar:#0d1f3c;
+  --online:#22c55e;
+  --warn:#f59e0b;
+  --danger:#ef4444;
+  --sidebar-w:300px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:var(--font-sans);background:linear-gradient(180deg,#071228 0%, #061224 60%);color:#e6eef6}
+a{color:var(--accent);text-decoration:none}
+img{max-width:100%;height:auto}
+
+/* Layout */
+.sidebar{width:280px;background:var(--card);height:100vh;position:fixed;left:0;top:0;padding:20px;overflow:auto;border-right:1px solid rgba(255,255,255,0.03)}
+.main-area{margin-left:280px;padding:20px;min-height:100vh}
+
+@media(max-width:900px){
+  .sidebar{position:fixed;left:-320px;transition:all .25s ease;z-index:40}
+  .sidebar.open{left:0}
+  .main-area{margin-left:0}
+}
+
+/* Common components */
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.03)}
+.topbar-title{font-weight:700;font-size:18px}
+.btn-login,.send-btn,.pub-btn,.tb-btn{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+.tb-btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+.btn-cancel{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:8px 12px;border-radius:8px}
+
+/* Tables & lists */
+.users-table{width:100%;border-collapse:collapse;color:#dbeafe}
+.users-table th{font-size:12px;text-align:left;padding:8px;color:var(--muted);font-weight:600}
+.users-table td{padding:10px;border-top:1px solid rgba(255,255,255,0.02)}
+
+/* Small helpers */
+.status-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot-online{background:#16a34a}
+.dot-offline{background:#9ca3af}
+.role-pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:600}
+.recipients-box{display:flex;gap:8px;flex-wrap:wrap}
+.recipient-tag{background:rgba(255,255,255,0.02);padding:6px 10px;border-radius:8px;font-size:13px}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{width:100%;max-width:720px;background:linear-gradient(180deg,#071428,#07192a);border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.03)}
+
+/* Utility spacing */
+.form-group{margin-bottom:12px}
+.form-input,.form-select,.form-textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+
+/* small responsive tweaks */
+@media(max-width:600px){.card{padding:12px}.sidebar{width:100%;height:auto;position:relative}.main-area{padding:12px}}
+
+/* ensure existing page-specific styles can override */
+/* end of global.css */
